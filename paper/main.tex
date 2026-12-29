@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\rho}
+\title{An acyclic fan that is not upward 1-planar}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a directed acyclic fan in which some edge must be crossed at
+least twice in every upward drawing. The known upper bound of two for
+outerpaths is therefore sharp even for fans. The construction encodes an
+oriented path in the edges passing the height of the fan center. A sweep
+forces short rank changes on each side of the center. A backward step
+costs both edges their unique crossing, so every two consecutive steps
+along an arrow chain make progress. Alternating chains of increasing
+length then require six distinct ranks in an interval of size five.
+\end{abstract}
+
+\section{The question and the construction}
+Angelini, Biedl, Chimani, Cornelsen, Da Lozzo, Hong, Liotta, Patrignani,
+Pupyrev, Rutter and Wolff ask in Dagstuhl Seminar 24062
+\cite[\S4.6.2, question 1, p.~93]{report} whether some directed
+outerpath has no upward 1-planar drawing. The question recurs in
+\emph{The Price of Upwardness} \cite{gd,price} and as Problem~3 of
+Pupyrev \cite{oops,jgaa}. We use the convention of \cite[\S\S1--2]{price}:
+vertices are distinct, edges avoid nonincident vertices, and a directed
+edge is a Jordan arc going strictly up, meeting each horizontal line at
+most once. Each edge is allowed at most one crossing with another edge;
+common endpoints do not count. There is no restriction on the outer face
+or on the rotation at a vertex.
+
+\begin{theorem}\label{main}
+There exists an acyclic orientation of a fan whose upward local crossing
+number is exactly two.
+\end{theorem}
+
+A fan consists of a path, called the rim, and a center $c$ adjacent
+to every rim vertex. Its usual outerplane embedding has one bounded
+triangle for each rim edge, adjacent in a path. It is thus an outerpath.
+The upper bound follows from \cite[Theorem~4]{price}; we prove the
+lower bound without invoking that drawing algorithm.
+
+\paragraph{Encoding a path.}
+Take any path of $W\ge 2$ labels with an arbitrary orientation on its
+links. Make $W+1$ successive runs of rim vertices: a singleton, $W-1$
+triples, and a singleton. Consecutive runs are joined by a single rim edge,
+called a \emph{wire}, in label order. Thus each interior run represents
+one link between its two wires. The link arrows are instructions, not
+additional edges of the fan.
+
+\newpage
+Declare runs alternately upper and lower. Direct spokes from $c$ to upper
+vertices and from lower vertices to $c$, and direct all wires from lower
+to upper. For a link $N\to F$, list its triple as $u,v,w$ from the end
+incident to $N$ to the end incident to $F$, reversing rim order if needed.
+In an upper run use $u\to v\to w$; in a lower run use $w\to v\to u$.
+This is acyclic: order the lower runs internally in their directed orders,
+then $c$, then the upper runs internally in their directed orders.
+Sweeping away from the level of $c$ in the appropriate half-plane, we
+meet $u,v,w$ in this order. We call $N$ the near wire and $F$ the far
+wire, referring to endpoint heights, not horizontal distance.
+
+\paragraph{The particular path.}
+Put
+\[
+ s_0=0,\qquad s_{k+1}=11s_k+2,\qquad h_k=5s_k+1.
+\]
+Use six consecutive blocks, each with labels $0,\ldots,s_{12}$ local to
+that block. In leg $k$, between indices $s_k$ and $s_{k+1}$, orient
+all $2h_k$ links forward for even $k$, backward for odd $k$,
+$0\le k<12$. Join consecutive blocks by a forward link. Thus
+$W=6(s_{12}+1)$ and the fan has $3W$ vertices, including $c$.
+The recurrence gives a finite description; the argument needs no
+search over drawings.
+
+\section{The two boundaries of a run}
+Suppose the fan has an upward 1-planar drawing. Put $c$ at the origin.
+Every wire crosses the horizontal axis once. We may assume these points
+are distinct: around a wire crossing on the axis take a small rectangle
+free of other arcs, with the two arcs running from bottom to top.
+Such rectangles exist by continuity and compactness, taking the vertical
+extent sufficiently small. Reconnect in the same endpoint orders,
+moving the crossing off the axis, or eliminating a contact if the orders
+agree. This preserves upwardness and never raises a crossing count.
+No wire passes through $c$. On each side separately give the wires
+ranks $\rank=0,1,\ldots$ in order outwards from $c$.
+\begin{center}
+\begin{picture}(390,125)
+\qbezier(12,14)(88,14)(164,14)
+\qbezier(22,14)(52,24)(82,34)
+\qbezier(22,14)(67,44)(112,74)
+\qbezier(22,14)(82,64)(142,114)
+\linethickness{1.2pt}
+\qbezier(82,14)(82,24)(82,34)
+\qbezier(82,34)(112,74)(142,114)
+\qbezier(142,14)(142,64)(142,114)
+\put(22,14){\makebox(0,0){$\bullet$}}\put(82,34){\makebox(0,0){$\bullet$}}
+\put(112,74){\makebox(0,0){$\bullet$}}\put(142,114){\makebox(0,0){$\bullet$}}
+\put(18,1){$c$}\put(77,1){$N$}\put(138,1){$F$}
+\put(87,29){$u$}\put(115,64){$v$}\put(148,111){$w$}
+\put(147,55){$R$}\put(104,48){$L$}
+\put(184,27){\parbox[b]{195pt}{\small
+One upper run, shown only to identify the arcs.
+The thick boundaries are the near wire continued along the rim
+and the far wire. The proof allows these boundaries to cross;
+it does not assume that they bound a face.}}
+\end{picture}
+\end{center}
+
+\newpage
+For any interior run, reflect vertically if necessary so that sweep height $y$
+is nonnegative. Its boundaries are the continuous horizontal coordinates
+$L(y)$ of $N$ continued through $u,v$ to $w$, and $R(y)$ of $F$ up to
+$w$. Write $0<a<b<t$ for the heights of $u,v,w$. Then $L(t)=R(t)$.
+Every other wire $E$ gives two traces up to its endpoint height $d$
+in this half-plane: the wire itself from the axis and the spoke from
+$c$ to that endpoint. They meet at $d$. No two wires share a vertex,
+because interior runs have three vertices. In particular, for different
+$E$ these pairs use distinct edges, none incident to $u,v,w$.
+
+\begin{lemma}[Separation]\label{sep}
+Suppose two continuous boundaries start at distinct points of the axis
+and meet at height $T>0$. If exactly one of the two starting points of
+a trace pair lies strictly between them and the other lies strictly
+outside, the pair meets a boundary by height $\min(d,T)$.
+\end{lemma}
+\begin{proof}
+Otherwise, by the intermediate value theorem the inside trace stays
+strictly between the two boundaries in their original order, and the
+outside trace stays strictly beyond the same boundary. At $T\le d$
+there is no room for the inside trace; at $d\le T$ the traces cannot
+meet. This also handles equality and does not require $T$ to be the
+first meeting.
+\end{proof}
+
+\paragraph{Why the spoke is needed.}
+An intermediate wire might end before the boundaries meet. The wire
+alone could then stay between them until it disappears. Its spoke has
+to reach precisely that disappearing endpoint from $c$. Conversely,
+when $d>T$, we use only the initial segments up to $T$; nothing is
+required about where the endpoint lies. In both cases the pair is
+charged only once, even if it meets several boundary edges.
+
+For $L,R$ as above, all meetings charged by Lemma~\ref{sep} for other
+wires are edge intersections, not incidences. Neither boundary contains
+$c$, and the other endpoints are disjoint. Thus at most four other
+wires can be charged: $L$ uses three edges and $R$ one.
+
+\begin{lemma}\label{block}
+Some block lies wholly on one side of $c$ on the axis.
+\end{lemma}
+\begin{proof}
+If not, choose one link per block whose wires are on opposite sides.
+Among the six right-hand wires choose the one of smallest rank.
+The two boundaries of its run start on opposite sides of $c$.
+For each of the other five right-hand wires, the spoke starts between
+these boundaries and the wire starts outside. Lemma~\ref{sep}
+charges five different wires, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{rise}
+For a same-side link $N\to F$, we have $\rank(F)\le\rank(N)+5$.
+\end{lemma}
+\begin{proof}
+Every wire strictly between the two starts has its spoke starting
+outside. At most four such wires exist by Lemma~\ref{sep}.
+\end{proof}
+
+\newpage
+\section{Backward steps consume the crossing}
+\begin{lemma}\label{swap}
+If $N,F$ are on the same side and $\rank(F)<\rank(N)$, the two
+wires intersect in the half-plane of their run by height $a$.
+Moreover $\rank(N)=\rank(F)+1$.
+\end{lemma}
+\begin{proof}
+Reflect horizontally so that $0<R(0)<L(0)$. Suppose the wires
+do not meet up to $a$. Then $R(a)<L(a)$. The spoke $cu$, starting
+at zero and ending at $L(a)$, must meet $R$. This spends the only
+crossing of $F$. Consequently the spoke $cv$ cannot meet $R$, so
+$L(b)<R(b)$. But the rim edge $uv$ cannot meet $R$ either, forcing
+$R(b)<L(b)$, a contradiction. The middle vertex is essential here:
+$v$ is not the endpoint of $F$.
+
+Now truncate both wires at their meeting. Any intermediate wire
+starts between them and its spoke starts outside. By Lemma~\ref{sep}
+one of these two traces must meet one of the truncated wires.
+Both already meet each other and neither may meet a third edge.
+Hence there is no intermediate wire.
+\end{proof}
+
+\paragraph{Check on the length of a run.}
+The same inference would fail with only two vertices. Take
+$c=(0,0)$, $u=(2,1)$, $w=(1,2)$ and lower singletons
+$(2,-3),(1,-1)$. Use the rim in that order from the first singleton
+via $u,w$ to the second, and draw all edges straight, oriented upwards.
+The far wire at horizontal coordinate one crosses $cu$ but not the
+near wire at coordinate two. This is the only crossing: the spoke
+to $(2,-3)$ passes the line $x=1$ below the far wire. Thus an
+inverted pair need not exchange without the second independent route
+from $c$ to $u$.
+
+Fix a block given by Lemma~\ref{block}. Two consecutive steps following
+arrows cannot both decrease rank: the shared wire would intersect two
+different wires. This uses a single budget for the entire wire, even
+though successive runs are in opposite half-planes. Each decrease is
+by one and every increase is by at least one. Two steps along arrows
+therefore have nonnegative net change, and equality is impossible
+because the endpoint wires have different ranks. Every two steps
+gain at least one.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $r_j$ denote the ranks in the fixed block, in index order.
+Lemmas~\ref{rise} and~\ref{swap} give
+$|r_{j+1}-r_j|\le5$, so $|r_{s_k}-r_0|\le5s_k$.
+Each leg gains at least $h_k=5s_k+1$ along its arrows by the two-step
+bound. In index order this gives
+\[
+ r_{s_{k+1}}\ge r_{s_k}+h_k>r_0\quad(k\text{ even}),\qquad
+ r_{s_{k+1}}\le r_{s_k}-h_k<r_0\quad(k\text{ odd}).
+\]
+Each of the six even legs thus starts at or below $r_0$ and ends above
+it. Its first index above $r_0$ has rank in
+$\{r_0+1,\ldots,r_0+5\}$. These indices belong to disjoint intervals
+$(s_k,s_{k+1}]$, so six distinct wires on one side require six different
+ranks in that five-element set. This rules out the drawing.
+\end{proof}
+
+\newpage
+\section{Verification and scope}
+The construction is intentionally large. It proves existence, not
+minimality. No straightness, prescribed embedding, or fixed vertex heights
+were used. The argument does not settle the bounded-degree question
+that follows the one considered here in the report.
+
+\paragraph{From the drawing to the Lean data.}
+The module \texttt{Key.lean} proves \texttt{Fan.noSweep}, the
+impossibility of continuous sweep data for all six blocks. To see
+precisely how to use it, label wires by pairs (block, index). In
+\texttt{Scene}, take the finite set of these labels, their side and
+zero-based rank on the whole axis on that side. Ranks have no gaps by
+sorting. Set the mate of a wire to the other wire if they cross, and
+to itself if no other wire crosses it.
+
+For each link use a \texttt{Run} in its reflected coordinates, with the
+near wire on the positive side. Restrict each wire and its corresponding
+spoke to this half-plane, taking their common endpoint height as the
+wire height. Extend trace functions constantly beyond their closed
+intervals; use arbitrary dummy data for labels outside the finite set.
+Use the boundaries above and the first two spokes as $L,R,P,Q$.
+Each boundary edge has a single tag recording its possible crossing
+partner: another wire or its spoke is tagged by that wire's label;
+the first spoke, second spoke, middle segment $uv$, and the mutual
+crossing of $N,F$ have separate tags. Unrecorded contacts need no tag
+other than the unused value. The specified tests never count a common
+endpoint. Thus a single tag per edge suffices. The labels of $N,F$
+are also each other's global mates if they meet. No consistency of
+the remaining coordinates between different runs is needed.
+
+Lean derives the four-wire bound from these tags, proves the separation
+and rank lemmas and checks the recurrence argument. The graph construction,
+its acyclicity and weak dual, the normalization of the drawing, the
+assignment just described, and the cited upper bound are on paper,
+not formalized. See \texttt{VERIFICATION.txt} for the axiom checks.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{report} V. Dujmovi\'c, S.-H. Hong, M. Kaufmann, J. Pach and
+H. F\"orster, eds. Beyond-Planar Graphs: Models, Structures and Geometric
+Representations. \emph{Dagstuhl Reports} 14(2), 71--94, 2024.
+\href{https://doi.org/10.4230/DagRep.14.2.71}{doi:10.4230/DagRep.14.2.71}.
+Section 4.6 by the authors of \cite{gd}.
+\bibitem{gd} P. Angelini, T. Biedl, M. Chimani, S. Cornelsen, G. Da Lozzo,
+S.-H. Hong, G. Liotta, M. Patrignani, S. Pupyrev, I. Rutter and A. Wolff.
+The price of upwardness. \emph{GD 2024}, LIPIcs 320, 13:1--13:20.
+\href{https://doi.org/10.4230/LIPIcs.GD.2024.13}{doi:10.4230/LIPIcs.GD.2024.13}.
+\bibitem{price} P. Angelini et al. The price of upwardness.
+\emph{Discrete Math. Theor. Comput. Sci.} 27(3), no.~5, 2025.
+\href{https://doi.org/10.46298/dmtcs.15222}{doi:10.46298/dmtcs.15222}.
+\bibitem{oops} S. Pupyrev. OOPS: Optimized one-planarity solver via SAT.
+\emph{GD 2025}, LIPIcs 357, 14:1--14:19.
+\href{https://doi.org/10.4230/LIPIcs.GD.2025.14}{doi:10.4230/LIPIcs.GD.2025.14}.
+\bibitem{jgaa} S. Pupyrev. OOPS: Optimized one-planarity solver via SAT.
+\emph{J. Graph Algorithms Appl.} 30(2), 175--197, 2026. Problem 3, p.~193.
+\href{https://doi.org/10.7155/jgaa.v30i2.3114}{doi:10.7155/jgaa.v30i2.3114}.
+\end{thebibliography}
+\end{document}

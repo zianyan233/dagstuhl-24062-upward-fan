@@ -1,0 +1,18 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Fan.trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.dropOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.riseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.Run.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.findBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.gainTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.blockSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fan.noSweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

@@ -1,0 +1,28 @@
+{
+  "title": "An acyclic fan that is not upward 1-planar",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 with the existing local Mathlib, one module and 15 standard-axiom checks. Fan.noSweep rules out continuous traces with per-edge partner tags and global wire mates for the specified pattern. The graph, its orientation, the geometric normalization and extraction, and the literature upper bound are not formalized. Cached Tectonic compiled five pages.",
+  "problemSources": [
+    {
+      "label": "Angelini et al., Dagstuhl Seminar 24062, Dagstuhl Reports 14(2), §4.6.2, Question 1, p. 93",
+      "url": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume14/issue02/24062/DagRep.14.2.71/DagRep.14.2.71.pdf#page=23"
+    },
+    {
+      "label": "Angelini et al., The Price of Upwardness, DMTCS 27(3) #5 (2025), Theorem 4 and concluding question 1",
+      "url": "https://doi.org/10.46298/dmtcs.15222"
+    },
+    {
+      "label": "Pupyrev, OOPS, JGAA 30(2) (2026), Problem 3, p. 193",
+      "url": "https://jgaa.info/index.php/jgaa/article/download/3114/3041#page=19"
+    }
+  ],
+  "scope": "[Dagstuhl 24062, §4.6.2, Question 1](https://doi.org/10.4230/DagRep.14.2.71). A six-block acyclic fan forces upward local crossing number at least two, matching the known upper bound. The continuous sweep obstruction is formalized; the drawing-to-sweep reduction and graph construction are on paper."
+}
