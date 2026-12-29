@@ -1,5 +1,7 @@
 # An acyclic fan that is not upward 1-planar
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25741050)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Dagstuhl 24062, §4.6.2, Question 1](https://doi.org/10.4230/DagRep.14.2.71). A six-block acyclic fan forces upward local crossing number at least two, matching the known upper bound. The continuous sweep obstruction is formalized; the drawing-to-sweep reduction and graph construction are on paper.

@@ -24,5 +24,7 @@
       "url": "https://jgaa.info/index.php/jgaa/article/download/3114/3041#page=19"
     }
   ],
-  "scope": "[Dagstuhl 24062, §4.6.2, Question 1](https://doi.org/10.4230/DagRep.14.2.71). A six-block acyclic fan forces upward local crossing number at least two, matching the known upper bound. The continuous sweep obstruction is formalized; the drawing-to-sweep reduction and graph construction are on paper."
+  "scope": "[Dagstuhl 24062, §4.6.2, Question 1](https://doi.org/10.4230/DagRep.14.2.71). A six-block acyclic fan forces upward local crossing number at least two, matching the known upper bound. The continuous sweep obstruction is formalized; the drawing-to-sweep reduction and graph construction are on paper.",
+  "doi": "10.5281/zenodo.25741050",
+  "zenodoDoi": "10.5281/zenodo.25741050"
 }
